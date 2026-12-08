@@ -273,3 +273,33 @@
     }
 })();
 
+
+/* ---------------------------------------------------------------------- */
+/* 6. Services accordion
+   Home page only (needs .service-accordion). Based on the is-active logic you provided:
+   all cards start active; hovering (or focusing) one makes only that card active and open. */
+/* ---------------------------------------------------------------------- */
+(function () {
+    const accordion = document.querySelector('.service-accordion');
+    if (!accordion) return;
+    const cards = accordion.querySelectorAll('.card');
+
+    // Add "is-active" class to all cards initially
+    cards.forEach(card => card.classList.add('is-active'));
+
+    function open(card) {
+        cards.forEach(c => c.classList.remove('is-active', 'is-open'));
+        card.classList.add('is-active', 'is-open');
+    }
+    function reset() {
+        cards.forEach(c => { c.classList.add('is-active'); c.classList.remove('is-open'); });
+    }
+
+    // One listener per card: mouseenter/mouseleave do not re-fire when the pointer moves between a card's children
+    cards.forEach(card => {
+        card.addEventListener('mouseenter', () => open(card));
+        card.addEventListener('mouseleave', reset);
+        card.addEventListener('focusin', () => open(card));     // keyboard users
+        card.addEventListener('focusout', reset);
+    });
+})();
