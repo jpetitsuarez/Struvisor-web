@@ -44,23 +44,23 @@
             <a href="index.html" class="flex items-center">
                 <img src="logo-blue.png" alt="Struvisor Logo" class="h-12">
             </a>
-            <button id="menu-toggle" type="button" class="md:hidden p-2 rounded-lg text-gray-700 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-blue-600" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-menu">
+            <button id="menu-toggle" type="button" class="md:hidden p-2 rounded-lg text-gray-700 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-[#0056B3]" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-menu">
                 <svg class="icon-open w-7 h-7" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
                 <svg class="icon-close hidden w-7 h-7" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
             </button>
         </div>
         <ul id="nav-menu" class="hidden md:flex flex-col md:flex-row w-full border-t border-gray-200 divide-y md:divide-y-0 md:divide-x divide-gray-200 md:overflow-x-auto">
                 <li class="flex-1">
-                    <a href="index.html#home" class="block px-3 py-3 text-base text-center whitespace-nowrap text-gray-700 hover:text-blue-600 hover:bg-gray-50 transition">Home</a>
+                    <a href="index.html#home" class="block px-3 py-3 text-base text-center whitespace-nowrap text-gray-700 hover-brand hover:bg-gray-50 transition">Home</a>
                 </li>
                 <li class="flex-1">
-                    <a href="services.html" class="block px-3 py-3 text-base text-center whitespace-nowrap text-gray-700 hover:text-blue-600 hover:bg-gray-50 transition">Services</a>
+                    <a href="services.html" class="block px-3 py-3 text-base text-center whitespace-nowrap text-gray-700 hover-brand hover:bg-gray-50 transition">Services</a>
                 </li>
                 <li class="flex-1">
-                    <a href="about.html" class="block px-3 py-3 text-base text-center whitespace-nowrap text-gray-700 hover:text-blue-600 hover:bg-gray-50 transition">About</a>
+                    <a href="about.html" class="block px-3 py-3 text-base text-center whitespace-nowrap text-gray-700 hover-brand hover:bg-gray-50 transition">About</a>
                 </li>
                 <li class="flex-1">
-                    <a href="index.html#values" class="block px-3 py-3 text-base text-center whitespace-nowrap text-gray-700 hover:text-blue-600 hover:bg-gray-50 transition">Our Values</a>
+                    <a href="index.html#values" class="block px-3 py-3 text-base text-center whitespace-nowrap text-gray-700 hover-brand hover:bg-gray-50 transition">Our Values</a>
                 </li>
                 <li class="flex-1">
                     <a href="contact.html" aria-current="page" class="block px-3 py-3 text-base text-center whitespace-nowrap gradient-bg text-white font-semibold">Contact</a>
@@ -69,7 +69,7 @@
     </nav>
 
     <!-- Hero -->
-    <section class="gradient-bg text-white pt-32 pb-16">
+    <section class="gradient-bg text-white pt-32 md:pt-40 pb-16">
         <div class="container mx-auto px-6 text-center">
             <h1 class="text-5xl font-bold mb-4">Contact Us</h1>
             <p class="text-xl max-w-3xl mx-auto">Need project-management support, a site inspection, an OSIM bridge inspection, construction quality-assurance support, or owner-side site supervision?</p>
@@ -138,16 +138,19 @@
             </div>
 
             <!-- Other ways to reach us -->
-            <div class="max-w-4xl mx-auto mt-8 grid md:grid-cols-3 gap-6 text-center">
+            <div class="max-w-5xl mx-auto mt-8 grid md:grid-cols-3 gap-6 text-center">
                 <div class="bg-white p-6 rounded-lg shadow">
+                    <div class="value-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg></div>
                     <h3 class="font-bold text-gray-900 mb-2">Email</h3>
-                    <a href="mailto:info@struvisor.ca" class="text-blue-600 hover:underline">info@struvisor.ca</a>
+                    <a href="mailto:info@struvisor.ca" class="text-brand hover:underline">info@struvisor.ca</a>
                 </div>
                 <div class="bg-white p-6 rounded-lg shadow">
+                    <div class="value-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></div>
                     <h3 class="font-bold text-gray-900 mb-2">LinkedIn</h3>
-                    <a href="https://www.linkedin.com/company/Struvisor" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline break-words">linkedin.com/company/Struvisor</a>
+                    <a href="https://www.linkedin.com/company/Struvisor" target="_blank" rel="noopener noreferrer" class="text-brand hover:underline break-words">linkedin.com/company/Struvisor</a>
                 </div>
                 <div class="bg-white p-6 rounded-lg shadow">
+                    <div class="value-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg></div>
                     <h3 class="font-bold text-gray-900 mb-2">Location</h3>
                     <p class="text-gray-700">Halifax, Nova Scotia</p>
                 </div>

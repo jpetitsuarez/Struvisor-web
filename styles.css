@@ -4,6 +4,10 @@
    ========================================================================== */
 
 /* ---------- Base ---------- */
+:root { --brand: #0056B3; --brand-dark: #003d82; }
+.text-brand { color: var(--brand); }
+.hover-brand:hover { color: var(--brand); }
+.hover-border-brand:hover { border-color: var(--brand); }
 html { scroll-behavior: smooth; scroll-padding-top: 7rem; }   /* keeps anchors clear of the fixed menu */
 .gradient-bg { background: linear-gradient(135deg, #0056B3 0%, #003d82 100%); }
 
@@ -36,6 +40,14 @@ html { scroll-behavior: smooth; scroll-padding-top: 7rem; }   /* keeps anchors c
 }
 .chip svg { width: 20px; height: 20px; fill: #0056B3; }
 
+/* Icon above email / LinkedIn on the blue contact section */
+.contact-icon {
+    width: 48px; height: 48px; margin: 0 auto 1rem; border-radius: 9999px;
+    background: rgba(255, 255, 255, 0.18);
+    display: flex; align-items: center; justify-content: center;
+}
+.contact-icon svg { width: 26px; height: 26px; fill: #fff; }
+
 /* ---------- Forms ---------- */
 .field:focus {
     outline: none;
@@ -45,10 +57,9 @@ html { scroll-behavior: smooth; scroll-padding-top: 7rem; }   /* keeps anchors c
 
 /* ---------- Text ---------- */
 /* Justified paragraphs (from 640px up; on phones the columns are too narrow).
-   Add class "justify-text" to any <p>. Add "last-center" as well when the paragraph is centered. */
+   Add class "justify-text" to any <p>. No automatic hyphenation. */
 @media (min-width: 640px) {
-    p.justify-text { text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
-    p.justify-text.last-center { text-align-last: center; }
+    p.justify-text { text-align: justify; hyphens: none; -webkit-hyphens: none; }
 }
 
 /* ---------- Animations ---------- */

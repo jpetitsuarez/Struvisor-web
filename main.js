@@ -165,7 +165,7 @@
     var sections = { values: document.getElementById('values'), contact: document.getElementById('contact') };
     var nav = document.querySelector('nav');
     var ACTIVE = ['gradient-bg', 'text-white', 'font-semibold'];
-    var INACTIVE = ['text-gray-700', 'hover:text-blue-600', 'hover:bg-gray-50', 'transition'];
+    var INACTIVE = ['text-gray-700', 'hover-brand', 'hover:bg-gray-50', 'transition'];
     var current = null, ticking = false;
 
     function setActive(name) {
