@@ -156,3 +156,64 @@ html { scroll-behavior: smooth; scroll-padding-top: 7rem; }   /* keeps anchors c
 @media (prefers-reduced-motion: reduce) {
     .service-accordion .card, .service-accordion .card-title, .service-accordion .card-more { transition: none !important; }
 }
+
+/* ---------- Services page ---------- */
+/* Sticky bar with links to each service (sits right under the fixed menu) */
+.service-jump {
+    position: sticky; top: 4rem; z-index: 40;
+    background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(6px);
+    border-bottom: 1px solid #e5e7eb;
+}
+@media (min-width: 768px) { .service-jump { top: 7rem; } }
+.service-jump-inner {
+    position: relative; display: flex; gap: 0.5rem; overflow-x: auto;
+    padding: 0.75rem 1.5rem; scrollbar-width: none;
+}
+.service-jump-inner::-webkit-scrollbar { display: none; }
+@media (min-width: 1024px) { .service-jump-inner { justify-content: center; } }
+.service-jump a {
+    flex-shrink: 0; white-space: nowrap; font-size: 0.9rem;
+    padding: 0.4rem 0.9rem; border-radius: 9999px;
+    border: 1px solid #d1d5db; background: #fff; color: #374151;
+    transition: background-color .2s, color .2s, border-color .2s;
+}
+.service-jump a:hover { border-color: var(--brand); color: var(--brand); }
+.service-jump a.is-current { background: var(--brand); border-color: var(--brand); color: #fff; }
+
+/* Landing position for in-page links: html already adds scroll-padding-top (7rem), so these only add the sticky bar's height */
+.service-card { scroll-margin-top: 2.5rem; }
+@media (min-width: 768px) { .service-card { scroll-margin-top: 5.5rem; } }
+.service-card .service-icon { margin-bottom: 0; }
+
+.group-head { border-left: 4px solid var(--brand); padding-left: 1rem; }
+
+/* "Typical deliverables" chips */
+.tag {
+    display: inline-block; font-size: 0.8rem; font-weight: 500; line-height: 1.2;
+    padding: 0.35rem 0.75rem; border-radius: 9999px;
+    background: rgba(0, 86, 179, 0.08); color: var(--brand);
+}
+
+/* Expandable full scope (native <details>) */
+details.scope > summary {
+    display: inline-flex; align-items: center; gap: 0.5rem; cursor: pointer;
+    list-style: none; font-weight: 600; color: var(--brand);
+}
+details.scope > summary::-webkit-details-marker { display: none; }
+details.scope > summary::after {
+    content: ''; width: 0.55rem; height: 0.55rem;
+    border-right: 2px solid currentColor; border-bottom: 2px solid currentColor;
+    transform: rotate(45deg) translateY(-2px); transition: transform .25s;
+}
+details.scope[open] > summary::after { transform: rotate(-135deg) translateY(-2px); }
+details.scope > summary:hover { text-decoration: underline; }
+details.scope > summary:focus-visible { outline: 2px solid var(--brand); outline-offset: 4px; border-radius: 4px; }
+details.scope .label-open { display: none; }
+details.scope[open] .label-open { display: inline; }
+details.scope[open] .label-closed { display: none; }
+
+.scope-list li { position: relative; padding-left: 1.25rem; }
+.scope-list li::before {
+    content: ''; position: absolute; left: 0; top: 0.65em;
+    width: 0.45rem; height: 0.45rem; border-radius: 50%; background: var(--brand);
+}

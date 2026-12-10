@@ -303,3 +303,37 @@
         card.addEventListener('focusout', reset);
     });
 })();
+
+/* ---------------------------------------------------------------------- */
+/* 7. Services page: highlight the service being read in the sticky bar
+   Services page only (needs .service-jump-inner). */
+/* ---------------------------------------------------------------------- */
+(function () {
+    const bar = document.querySelector('.service-jump-inner');
+    if (!bar) return;
+    const links = Array.from(bar.querySelectorAll('a[href^="#"]'));
+    const cards = links.map(a => document.querySelector(a.getAttribute('href')));
+    const menu = document.querySelector('nav');
+    const stickyBar = document.querySelector('.service-jump');
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let current = -2, ticking = false;
+
+    function update() {
+        ticking = false;
+        const line = menu.offsetHeight + stickyBar.offsetHeight + 40;
+        let idx = -1;
+        cards.forEach((c, i) => { if (c && c.getBoundingClientRect().top <= line) idx = i; });
+        if (idx === current) return;
+        current = idx;
+        links.forEach((a, i) => a.classList.toggle('is-current', i === idx));
+        if (idx >= 0) {
+            const a = links[idx];   // keep the active pill visible in the scrollable bar (phones)
+            bar.scrollTo({ left: a.offsetLeft - (bar.clientWidth - a.offsetWidth) / 2, behavior: reduce ? 'auto' : 'smooth' });
+        }
+    }
+    function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    update();
+})();
